@@ -1,0 +1,79 @@
+/* src/pages/Wallet/WalletPage.css */
+.wallet-hero {
+  background: var(--brand-gradient);
+  padding: var(--sp-lg) var(--page-px) var(--sp-md);
+  position: relative; overflow: hidden;
+}
+.wallet-hero-content { position: relative; z-index: 1; }
+.wallet-label { font-size: var(--fs-xs); color: rgba(255,255,255,0.82); font-weight: 500; margin-bottom: 6px; }
+.wallet-balance { font-family: var(--font-serif); font-size: clamp(28px, 8vw, 40px); color: #fff; margin-bottom: var(--sp-sm); letter-spacing: -1px; }
+.wallet-actions { display: flex; gap: clamp(6px, 2vw, 12px); }
+.wallet-action-btn {
+  flex: 1; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3);
+  color: #fff; padding: clamp(8px, 2vw, 11px) 6px;
+  border-radius: var(--radius-md); font-size: var(--fs-xs); font-weight: 500;
+  cursor: pointer; font-family: var(--font-sans);
+  display: flex; align-items: center; justify-content: center; gap: 5px; transition: background 0.15s;
+}
+.wallet-action-btn:hover { background: rgba(255,255,255,0.32); }
+.wallet-hero-blob {
+  position: absolute; width: clamp(160px, 45vw, 240px); height: clamp(160px, 45vw, 240px);
+  border-radius: 50%; background: rgba(255,255,255,0.07); right: -60px; top: -60px; pointer-events: none;
+}
+
+.pay-method-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 2vw, 12px); }
+.pay-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: clamp(10px, 2.5vw, 14px) 6px;
+  border: 1.5px solid var(--border); border-radius: var(--radius-md); cursor: pointer; transition: all 0.15s;
+}
+.pay-tile.active { border-color: var(--brand); background: var(--brand-light); }
+.pay-tile-icon { font-size: clamp(18px, 5vw, 24px); }
+.pay-tile-label { font-size: var(--fs-xs); font-weight: 500; color: var(--text-secondary); }
+.pay-tile.active .pay-tile-label { color: var(--brand-dark); }
+
+.refer-banner {
+  margin: 0 var(--page-px) var(--sp-sm);
+  background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
+  border-radius: var(--radius-lg); padding: var(--sp-sm);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.refer-title { font-size: var(--fs-base); font-weight: 600; color: #fff; margin-bottom: 3px; }
+.refer-sub { font-size: var(--fs-xs); color: rgba(255,255,255,0.65); line-height: 1.4; }
+
+.transactions-list { border-top: 1px solid var(--border); }
+.transaction-row {
+  display: flex; align-items: center; gap: clamp(10px, 3vw, 16px);
+  padding: clamp(12px, 3vw, 16px) var(--page-px);
+  border-bottom: 1px solid var(--border); background: var(--surface);
+}
+.txn-icon { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.txn-icon.credit { background: var(--success-bg); }
+.txn-icon.debit  { background: var(--warning-bg); }
+.txn-info { flex: 1; }
+.txn-name { font-size: var(--fs-sm); font-weight: 500; color: var(--text); }
+.txn-date { font-size: var(--fs-xs); color: var(--text-secondary); margin-top: 2px; }
+.txn-amount { font-size: clamp(13px, 4vw, 16px); font-weight: 700; }
+.txn-amount.credit { color: var(--success); }
+.txn-amount.debit  { color: var(--warning); }
+
+.sheet-title { font-size: var(--fs-md); font-weight: 600; margin-bottom: 16px; }
+.topup-amounts { display: flex; gap: 8px; flex-wrap: wrap; }
+.topup-chip {
+  padding: 8px clamp(12px, 3vw, 18px); border: 1.5px solid var(--border);
+  border-radius: var(--radius-full); font-size: var(--fs-base); font-weight: 500;
+  cursor: pointer; background: var(--surface2); color: var(--text); font-family: var(--font-sans); transition: all 0.15s;
+}
+.topup-chip.selected { background: var(--brand); color: #fff; border-color: var(--brand); }
+.topup-chip:hover:not(.selected) { border-color: var(--brand); }
+
+.topup-method {
+  display: flex; align-items: center; gap: 12px;
+  padding: clamp(10px, 2.5vw, 14px); border: 1.5px solid var(--border);
+  border-radius: var(--radius-md); cursor: pointer; margin-bottom: 8px; transition: all 0.15s;
+}
+.topup-method.selected { border-color: var(--brand); background: var(--brand-light); }
+.topup-method-icon { font-size: clamp(18px, 5vw, 24px); }
+.topup-method-info { flex: 1; }
+.topup-method-label { font-size: var(--fs-sm); font-weight: 600; color: var(--text); }
+.topup-method-sub { font-size: var(--fs-xs); color: var(--text-secondary); margin-top: 1px; }

@@ -1,0 +1,120 @@
+/* src/pages/Booking/BookingPage.css */
+.booking-service-card {
+  display: flex; align-items: center; gap: 14px;
+  margin: var(--sp-sm) var(--page-px);
+  background: var(--surface2); border-radius: var(--radius-lg);
+  padding: var(--sp-sm); border: 1px solid var(--border);
+}
+.booking-service-icon { font-size: clamp(28px, 8vw, 40px); }
+.booking-service-info { flex: 1; }
+.booking-service-name { font-size: var(--fs-base); font-weight: 600; color: var(--text); }
+.booking-service-pkg { font-size: var(--fs-xs); color: var(--text-secondary); margin-top: 3px; }
+.booking-service-price { font-size: clamp(16px, 4.5vw, 20px); font-weight: 700; color: var(--brand); }
+
+.booking-section { padding: var(--sp-sm) var(--page-px); border-bottom: 1px solid var(--border); background: var(--surface); }
+.booking-section-title { font-size: var(--fs-base); font-weight: 600; color: var(--text); margin-bottom: 12px; }
+
+.date-row { display: flex; gap: clamp(6px, 2vw, 10px); overflow-x: auto; scrollbar-width: none; }
+.date-row::-webkit-scrollbar { display: none; }
+.date-chip {
+  min-width: clamp(46px, 12vw, 58px); text-align: center;
+  border: 1.5px solid var(--border); border-radius: var(--radius-md);
+  padding: clamp(8px, 2vw, 11px) 6px; cursor: pointer; transition: all 0.15s; flex-shrink: 0;
+}
+.date-chip.selected { border-color: var(--brand); background: var(--brand-light); }
+.date-chip:hover:not(.selected) { border-color: var(--brand); }
+.date-day { display: block; font-size: var(--fs-xs); color: var(--text-secondary); margin-bottom: 4px; font-weight: 500; }
+.date-chip.selected .date-day { color: var(--brand); }
+.date-num { display: block; font-size: clamp(14px, 4vw, 18px); font-weight: 700; color: var(--text); }
+.date-chip.selected .date-num { color: var(--brand-dark); }
+
+.time-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(6px, 2vw, 10px); }
+@media (min-width: 400px) { .time-grid { grid-template-columns: repeat(4, 1fr); } }
+.time-chip {
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+  padding: clamp(8px, 2vw, 10px) 4px; font-size: var(--fs-xs); font-weight: 500;
+  text-align: center; cursor: pointer; color: var(--text); transition: all 0.15s; font-family: var(--font-sans);
+}
+.time-chip.selected { border-color: var(--brand); background: var(--brand-light); color: var(--brand-dark); }
+.time-chip:hover:not(.selected) { border-color: var(--brand); }
+
+.address-card {
+  display: flex; align-items: center; gap: 12px;
+  border: 1.5px solid var(--border); border-radius: var(--radius-md);
+  padding: clamp(10px, 2.5vw, 14px); cursor: pointer; transition: border-color 0.15s;
+}
+.address-card:hover { border-color: var(--brand); }
+.address-icon { font-size: clamp(18px, 5vw, 24px); }
+.address-info { flex: 1; }
+.address-type { font-size: var(--fs-sm); font-weight: 600; color: var(--text); }
+.address-text { font-size: var(--fs-xs); color: var(--text-secondary); margin-top: 2px; }
+.address-change { font-size: var(--fs-xs); color: var(--brand); font-weight: 600; cursor: pointer; }
+
+.coupon-btn {
+  display: flex; align-items: center; gap: 10px;
+  border: 1.5px dashed var(--brand); border-radius: var(--radius-md);
+  padding: clamp(11px, 3vw, 14px); cursor: pointer;
+  background: var(--brand-light); font-size: var(--fs-base); color: var(--brand-dark); font-weight: 500;
+}
+.coupon-arrow { margin-left: auto; }
+.coupon-input-row { display: flex; gap: 8px; align-items: center; }
+.coupon-applied {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--success-bg); border: 1px solid rgba(27,110,53,0.2);
+  border-radius: var(--radius-md); padding: clamp(10px, 2.5vw, 14px); font-size: 20px;
+}
+.coupon-applied-info { flex: 1; }
+.coupon-code { font-size: var(--fs-sm); font-weight: 600; color: var(--success); }
+.coupon-save { font-size: var(--fs-xs); color: var(--success); }
+.coupon-remove { font-size: var(--fs-xs); color: var(--danger); font-weight: 500; background: none; border: none; cursor: pointer; }
+
+.pay-methods { display: flex; flex-direction: column; gap: 8px; }
+.pay-method {
+  display: flex; align-items: center; gap: 12px;
+  border: 1.5px solid var(--border); border-radius: var(--radius-md);
+  padding: clamp(10px, 2.5vw, 14px); cursor: pointer; transition: all 0.15s;
+}
+.pay-method.selected { border-color: var(--brand); background: var(--brand-light); }
+.pay-icon { font-size: clamp(18px, 5vw, 22px); }
+.pay-info { flex: 1; }
+.pay-label { font-size: var(--fs-sm); font-weight: 600; color: var(--text); }
+.pay-sub { font-size: var(--fs-xs); color: var(--text-secondary); margin-top: 1px; }
+.pay-method.selected .pay-label { color: var(--brand-dark); }
+.pay-check { color: var(--brand); font-weight: 700; }
+
+.price-summary { background: var(--surface2) !important; }
+.price-row { display: flex; justify-content: space-between; font-size: var(--fs-sm); color: var(--text-secondary); margin-bottom: 8px; }
+.discount-row { color: var(--success); }
+.price-divider { height: 1px; background: var(--border); margin: 10px 0; }
+.price-total { font-size: var(--fs-md); font-weight: 700; color: var(--text); margin-bottom: 0; }
+
+.booking-cta {
+  position: fixed; bottom: var(--bottom-nav-height);
+   
+  width: 100%; 
+  padding: clamp(10px, 2.5vw, 14px) var(--page-px);
+  background: var(--surface); border-top: 1px solid var(--border); z-index: 40;
+}
+@media (min-width: 600px) { .booking-cta { bottom: 0; } }
+
+.addr-option { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+.addr-option:last-of-type { border-bottom: none; }
+.addr-option-icon { font-size: 22px; }
+.addr-option-info { flex: 1; }
+.addr-option-type { font-size: var(--fs-sm); font-weight: 600; color: var(--text); }
+.addr-option-text { font-size: var(--fs-xs); color: var(--text-secondary); margin-top: 2px; }
+
+/* ── Override booking CTA to full-width ── */
+.booking-cta {
+  position: fixed;
+  bottom: var(--bottom-nav-height);
+  left: 0;
+  right: 0;
+  width: 100%;
+  padding: clamp(10px, 2.5vw, 14px) var(--page-px);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  z-index: 90;
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+}
+@media (min-width: 768px) { .booking-cta { bottom: 0; } }

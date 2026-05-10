@@ -1,0 +1,211 @@
+/* src/pages/Employee/EmployeePage.css */
+.emp-page { background: var(--bg); }
+
+.emp-nav {
+  position: fixed;
+  top: 0;
+  
+  
+  width: 100%;
+  
+  height: var(--nav-height);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  z-index: 50;
+}
+.emp-greeting { font-size: 11px; color: var(--text-secondary); }
+.emp-name { font-size: 16px; font-weight: 700; color: var(--text); }
+.emp-nav-right { display: flex; align-items: center; gap: 10px; }
+.online-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: all 0.2s;
+}
+.online-toggle.online  { background: var(--success-bg); color: var(--success); }
+.online-toggle.offline { background: var(--surface2); color: var(--text-secondary); }
+.online-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Tabs */
+.emp-tabs {
+  display: flex;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 12px;
+  gap: 0;
+}
+.emp-tab {
+  flex: 1;
+  padding: 13px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  border-bottom: 2.5px solid transparent;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: all 0.15s;
+  text-align: center;
+}
+.emp-tab.active { color: var(--brand); border-bottom-color: var(--brand); }
+
+/* Stat cards */
+.emp-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 16px;
+}
+.emp-stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+.emp-stat-val { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.emp-stat-label { font-size: 11px; color: var(--text-secondary); margin-bottom: 10px; font-weight: 500; }
+.emp-stat-bar { height: 5px; background: var(--surface3); border-radius: 3px; overflow: hidden; }
+.emp-stat-bar-fill { height: 100%; background: var(--brand-gradient); border-radius: 3px; transition: width 1s ease; }
+
+/* Current job */
+.current-job-card {
+  background: var(--brand-light);
+  border: 2px solid var(--brand);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+}
+.current-job-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+.current-job-name { font-size: 15px; font-weight: 700; color: var(--brand-dark); margin-bottom: 4px; }
+.current-job-customer { font-size: 13px; color: var(--brand); margin-bottom: 3px; }
+.current-job-time { font-size: 12px; color: var(--text-secondary); }
+.current-job-actions { display: flex; gap: 10px; }
+
+/* Earnings chart */
+.earnings-chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+}
+.earnings-total { font-family: var(--font-serif); font-size: 28px; color: var(--text); }
+.earnings-sub { font-size: 12px; color: var(--text-secondary); margin-bottom: 16px; }
+
+.mini-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 70px;
+  margin-bottom: 8px;
+}
+.mini-bar-wrap {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+}
+.mini-bar {
+  width: 100%;
+  background: var(--brand-gradient);
+  border-radius: 4px 4px 0 0;
+  min-height: 6px;
+  transition: height 0.8s ease;
+}
+.chart-days { display: flex; gap: 6px; }
+.chart-day { flex: 1; text-align: center; font-size: 10px; color: var(--text-hint); }
+
+/* Job cards */
+.emp-job-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.emp-job-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.emp-job-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.emp-job-date { font-size: 12px; color: var(--text-secondary); }
+.emp-job-review { display: flex; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+.emp-job-review-text { font-size: 12px; color: var(--text-secondary); font-style: italic; }
+
+/* Employee profile */
+.emp-profile-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.emp-avatar { font-size: 40px; margin-bottom: 8px; }
+.emp-profile-name { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.emp-profile-role { font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; }
+.emp-profile-stats { display: flex; justify-content: center; gap: 0; }
+.ep-stat { flex: 1; padding: 8px; border-right: 1px solid var(--border); }
+.ep-stat:last-child { border-right: none; }
+.ep-val { font-size: 18px; font-weight: 700; color: var(--text); }
+.ep-label { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+.emp-menu-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.emp-menu-row:last-child { border-bottom: none; }
+.emp-menu-icon {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--surface2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.emp-menu-info { flex: 1; }
+.emp-menu-label { font-size: 14px; font-weight: 500; color: var(--text); }
+.emp-menu-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+/* Reuse bottom-nav from global */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  
+  
+  width: 100%;
+  
+  height: var(--bottom-nav-height);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  z-index: 50;
+  padding: 0 8px;
+}
+.notif-badge {
+  position: absolute;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--surface);
+}

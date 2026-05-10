@@ -1,0 +1,85 @@
+/* src/pages/Tracking/TrackingPage.css */
+.track-map {
+  height: 200px;
+  background: linear-gradient(135deg, #e8f4e8 0%, #d4ecd4 50%, #c8e8d4 100%);
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.map-pin-dest { position: absolute; top: 40px; left: 110px; font-size: 36px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
+.map-pin-pro  { position: absolute; bottom: 30px; right: 80px; font-size: 30px; animation: carMove 3s ease-in-out infinite alternate; }
+@keyframes carMove { from { transform: translateX(0); } to { transform: translateX(-12px); } }
+.map-label {
+  position: absolute; bottom: 10px;  
+  font-size: 11px; color: var(--text-secondary);
+  background: var(--surface); padding: 4px 12px; border-radius: var(--radius-full);
+  border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+}
+.map-pulse {
+  position: absolute; top: 36px; left: 106px;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid rgba(255,107,53,0.4);
+  animation: pulse 2s ease-out infinite;
+}
+@keyframes pulse { 0% { transform: scale(0.8); opacity: 1; } 100% { transform: scale(2); opacity: 0; } }
+
+.pro-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 16px;
+  padding: 14px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.pro-avatar { width: 46px; height: 46px; border-radius: 50%; background: var(--brand-light); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.pro-info { flex: 1; }
+.pro-name { font-size: 15px; font-weight: 600; color: var(--text); }
+.pro-title { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+.pro-actions { display: flex; gap: 8px; }
+
+.eta-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 16px 16px;
+  padding: 14px 16px;
+  background: var(--brand-light);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255,107,53,0.2);
+}
+.eta-label { font-size: 11px; color: var(--brand); font-weight: 500; }
+.eta-time { font-size: 22px; font-weight: 700; color: var(--brand-dark); margin-top: 2px; }
+.eta-booking-label { font-size: 11px; color: var(--text-secondary); text-align: right; }
+.eta-booking-val { font-size: 13px; font-weight: 600; color: var(--text); text-align: right; margin-top: 2px; }
+
+.track-steps { padding: 16px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); }
+.steps-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 16px; }
+.step-row { display: flex; gap: 14px; }
+.step-line-col { display: flex; flex-direction: column; align-items: center; }
+.step-dot {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; flex-shrink: 0;
+}
+.step-dot.done { background: var(--brand); color: #fff; }
+.step-dot.active { background: var(--brand-light); border: 2px solid var(--brand); color: var(--brand); }
+.step-dot.pending { background: var(--surface2); border: 1px solid var(--border); color: var(--text-hint); }
+.step-connector { width: 2px; height: 32px; background: var(--border); margin: 3px 0; }
+.step-connector.done { background: var(--brand); }
+.step-content { flex: 1; padding-bottom: 20px; }
+.step-label { font-size: 13px; font-weight: 600; color: var(--text); margin-top: 3px; }
+.step-label.muted { color: var(--text-hint); font-weight: 400; }
+.step-label.active-label { color: var(--brand); }
+.step-sub { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
+
+.order-summary-card {
+  background: var(--surface2) !important;
+  border-top: 1px solid var(--border);
+}
+.order-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.order-row:last-child { border-bottom: none; }
+.order-label { color: var(--text-secondary); }
+.order-val { color: var(--text); font-weight: 500; }

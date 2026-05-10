@@ -1,0 +1,129 @@
+/* src/pages/Profile/ProfilePage.css */
+.profile-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 20px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+.profile-avatar {
+  width: 76px; height: 76px;
+  border-radius: 50%;
+  background: var(--brand-light);
+  border: 3px solid var(--brand);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  color: var(--brand);
+  margin-bottom: 12px;
+  box-shadow: 0 0 0 4px rgba(255,107,53,0.12);
+}
+.profile-name { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.profile-contact { font-size: 13px; color: var(--text-secondary); }
+
+/* Stats */
+.profile-stats {
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+.profile-stat { flex: 1; text-align: center; cursor: pointer; padding: 4px 0; }
+.profile-stat:hover .stat-val { color: var(--brand); }
+.stat-val { font-size: 20px; font-weight: 700; color: var(--text); }
+.stat-label { font-size: 11px; color: var(--text-secondary); margin-top: 3px; font-weight: 500; }
+.profile-stat-divider { width: 1px; height: 36px; background: var(--border); }
+
+/* Tabs */
+.profile-tabs {
+  display: flex;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 16px;
+  gap: 0;
+}
+.profile-tab {
+  flex: 1;
+  padding: 14px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  border-bottom: 2.5px solid transparent;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: all 0.15s;
+}
+.profile-tab.active { color: var(--brand); border-bottom-color: var(--brand); }
+
+/* Booking cards */
+.profile-bookings { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.booking-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+}
+.booking-card:hover { box-shadow: var(--shadow-md); }
+.booking-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+.booking-card-info { flex: 1; }
+.booking-card-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.booking-card-date { font-size: 12px; color: var(--text-secondary); margin-bottom: 3px; }
+.booking-card-pro { font-size: 12px; color: var(--text-secondary); }
+.booking-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.booking-price { font-size: 16px; font-weight: 700; color: var(--text); }
+.booking-actions { display: flex; gap: 8px; }
+
+/* Menu */
+.profile-menu { border-top: 1px solid var(--border); }
+.menu-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  background: var(--surface);
+  transition: background 0.15s;
+}
+.menu-row:hover { background: var(--surface2); }
+.menu-row.danger .menu-row-label { color: var(--danger); }
+.menu-row-icon {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--surface2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.menu-row-info { flex: 1; }
+.menu-row-label { font-size: 14px; font-weight: 500; color: var(--text); }
+.menu-row-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+/* Employee CTA */
+.employee-cta {
+  margin: 16px;
+  background: linear-gradient(135deg, #1A1A18 0%, #2d2d2a 100%);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.employee-cta:hover { opacity: 0.9; }
+.employee-cta-title { font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+.employee-cta-sub { font-size: 13px; color: rgba(255,255,255,0.65); }
